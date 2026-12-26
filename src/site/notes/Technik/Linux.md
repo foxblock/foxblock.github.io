@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"dg-path":"Tech/Linux.md","permalink":"/tech/linux/","tags":["knowledge-base"],"created":"2025-05-18T12:02:24.706+02:00","updated":"2026-04-28T17:22:53.476+02:00","dg-note-properties":{"tags":["knowledge-base"]}}
+{"dg-publish":true,"dg-path":"Tech/Linux.md","permalink":"/tech/linux/","tags":["knowledge-base"],"created":"2025-05-18T12:02:24.706+02:00","updated":"2026-12-06T22:00:54.650+01:00","dg-note-properties":{"tags":["knowledge-base"]}}
 ---
 
 ## Folder structure
@@ -154,6 +154,15 @@ ls -lisah
 getent passwd
 getent group 
 ```
+## Run command in background ignoring ssh session close
+```
+nohup your-command </dev/null >>"~/your-command.log" 2>&1 &
+```
+- `nohup` ignore `SIGHUP` signal, which is often sent on ssh session close
+- `</dev/null` set standard input to an empty source (so definitely no input is read, optional)
+- `>>...` send stdout to log file in home directory
+- `2>$1` send stderr to same destination as stdout
+- `&` run in background as not to block session
 ## Logrotate
 
 > [!WARNING]
