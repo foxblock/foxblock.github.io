@@ -73,7 +73,7 @@
 <link href="/styles/obsidian-base.css" rel="stylesheet">
 <link href="/styles/digital-garden-base.css" rel="stylesheet">
 
-<link href="/styles/custom-style.css" rel="stylesheet"><link href="/styles/user/bolt-theme-without-callouts.css?v=2026-12-26T18:46:37.138Z" rel="stylesheet"><link href="/styles/user/layout-fixes.css?v=2026-12-26T18:46:37.138Z" rel="stylesheet">
+<link href="/styles/custom-style.css" rel="stylesheet"><link href="/styles/user/bolt-theme-without-callouts.css?v=2026-12-26T19:07:39.963Z" rel="stylesheet"><link href="/styles/user/layout-fixes.css?v=2026-12-26T19:07:39.963Z" rel="stylesheet">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -82,7 +82,8 @@
 
 
 
-<style></style>
+<style>
+</style>
 
     
     
@@ -897,7 +898,7 @@
 	- Zen 5: 12-way = 48KByte
 	- Beispiel Apple M1/M2: 12-way Set, jedes Set hat also 12 Plätze je 128 Bytes (eine L2-Cache Line) = 1,5KB pro Set = ~10.900 Sets bei 16MB Cache
 	- Apple M-chips haben größere pages (64K)
-<div class="callout " data-callout="tip"><div class="callout-title"><div class="callout-title-inner"> Block sizes in code<br></div></div>
+<div class="callout" data-callout="tip"><div class="callout-title"><div class="callout-title-inner"> Block sizes in code<br></div></div>
 <div class="callout-content">
 <p>
 When choosing a block size in your code (i.e. when reading a file in chunks), make it smaller than the L2 or L3 cache. This way the block will more likely stay in cache while you do operations on it. If you make the block too big, the CPU will need to continuously swap parts of it between the CPU cache and RAM making things <em>much</em> slower.<br>
@@ -1061,7 +1062,8 @@ The best size can be determined by testing (measure performance with increasing 
         data-lang="en"
         data-loading="lazy"
         crossorigin="anonymous"
-        async></script>
+        async>
+</script>
 
       
     </main>
@@ -1544,7 +1546,7 @@ The best size can be determined by testing (measure performance with increasing 
 
     async function init() {
         // Fetch search index (browser caches based on query param)
-        const docs = await fetch('/searchIndex.json?v=2026-12-26T18:46:37.138Z').then(r => r.json());
+        const docs = await fetch('/searchIndex.json?v=2026-12-26T19:07:39.963Z').then(r => r.json());
         const index = createIndex(docs);
         window.docs = docs;
         window.index = index;
