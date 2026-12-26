@@ -75,6 +75,26 @@ test("test_math_renders_through_esm_entry", () => {
   expect(require("node-html-parser").parse(html).querySelector("merror, [data-mml-node=merror]")).toBeNull();
 });
 
+test("test_callouts_preserve_plain_expanded_and_collapsed_states", async () => {
+  const { Eleventy } = require("@11ty/eleventy");
+  const { parse } = require("node-html-parser");
+  const site = new Eleventy();
+  await site.init();
+  const transform = site.config.transforms["obsidian-html"];
+  for (const [marker, collapsible, collapsed] of [
+    ["", false, false],
+    ["+", true, false],
+    ["-", true, true],
+  ]) {
+    const input = `<blockquote><p>[!note]${marker} Title\nBody</p></blockquote>`;
+    const html = await transform.call({ page: { inputPath: "note.md" } }, input);
+    const callout = parse(html).querySelector('.callout[data-callout="note"]');
+    expect(callout.classList.contains("is-collapsible")).toBe(collapsible);
+    expect(callout.classList.contains("is-collapsed")).toBe(collapsed);
+    expect(callout.querySelector(".callout-content").text).toContain("Body");
+  }
+});
+
 test("test_component_discovery_and_logo_urls", async () => {
   const dynamics = await require("../site/_data/dynamics.js")();
   expect(dynamics.common.header).toContain("components/user/common/header/theme-switcher.njk");

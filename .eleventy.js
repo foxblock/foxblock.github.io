@@ -623,8 +623,8 @@ module.exports = async function(eleventyConfig) {
 
       blockquote.tagName = "div";
       blockquote.classList.add("callout");
-      blockquote.classList.add(isCollapsable ? "is-collapsible" : "");
-      blockquote.classList.add(isCollapsed ? "is-collapsed" : "");
+      if (isCollapsable) blockquote.classList.add("is-collapsible");
+      if (isCollapsed) blockquote.classList.add("is-collapsed");
       blockquote.setAttribute("data-callout", calloutType.toLowerCase());
       calloutMetaData && blockquote.setAttribute("data-callout-metadata", calloutMetaData);
       blockquote.innerHTML = `${titleDiv}${contentDiv}`;
