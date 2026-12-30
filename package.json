@@ -24,7 +24,7 @@
         "@11ty/eleventy": "^3.1.6",
         "@11ty/eleventy-plugin-rss": "^3.0.0",
         "cross-env": "^10.1.0",
-        "html-minifier-terser": "^7.2.0",
+        "html-minifier-terser": "^8.0.0",
         "node-html-parser": "^9.0.4",
         "sass": "^2.2.0",
         "vitest": "^5.0.0"
